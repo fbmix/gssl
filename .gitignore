@@ -3,6 +3,8 @@ __pycache__
 .pytest_cache
 .ipynb_checkpoints
 *.egg-info
+_build
+.venv
 out
 build
 lib

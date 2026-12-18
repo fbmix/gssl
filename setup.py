@@ -11,7 +11,6 @@ from setuptools import setup, find_packages
 from pybind11.setup_helpers import Pybind11Extension, ParallelCompile
 from setuptools import setup, find_packages
 
-
 pyproject_text = pathlib.Path("pyproject.toml").read_text()
 pyproject_data = toml.loads(pyproject_text)
 build_type = pyproject_data["build-system"]["build-type"]
@@ -25,10 +24,10 @@ BUILD_TYPES = {
 }
 
 include_dirs = [
-    "GSSL/utils/cpp/include",
-    "GSSL/algorithms/VGL/cpp/include",
-    "GSSL/extern/vamm/vamm/cpp/include",
-    "GSSL/extern/vamm/vamm/extern/eigen",
+    "gssl/utils/cpp/include",
+    "gssl/algorithms/cpp/include",
+    "gssl/extern/vamm/vamm/cpp/include",
+    "gssl/extern/vamm/vamm/extern/eigen",
 ]
 for lib in (
     "unordered",
@@ -42,9 +41,7 @@ for lib in (
     "describe",
     "static_assert",
 ):
-    include_dirs += [
-        f"GSSL/extern/vamm/vamm/extern/boost/{lib}/include"
-    ]
+    include_dirs += [f"gssl/extern/vamm/vamm/extern/boost/{lib}/include"]
 
 extra_compile_args = sysconfig.get_config_var("CFLAGS").split()
 extra_compile_args += [
@@ -63,7 +60,7 @@ ext_modules = [
     Pybind11Extension(
         "cpp",
         [
-            "GSSL/utils/cpp/src/Bindings.cpp",
+            "gssl/utils/cpp/src/Bindings.cpp",
         ],
         include_dirs=include_dirs,
         extra_compile_args=extra_compile_args + ["-fopenmp"],
@@ -75,7 +72,7 @@ ext_modules = [
     Pybind11Extension(
         "cppVGL",
         [
-            "GSSL/algorithms/VGL/cpp/src/Bindings.cpp",
+            "gssl/algorithms/cpp/src/Bindings.cpp",
         ],
         include_dirs=include_dirs,
         extra_compile_args=extra_compile_args + ["-fopenmp"],
@@ -89,7 +86,7 @@ ext_modules = [
 PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 with ParallelCompile(default=0):
     setup(
-        name="GSSL",
+        name="gssl",
         version="0.1",
         packages=find_packages(),
         zip_safe=False,
@@ -100,7 +97,10 @@ with ParallelCompile(default=0):
             "scikit-learn",
             "pandas",
             "scipy",
-            f"emmi @ file://{PKG_DIR}/GSSL/extern/emmi",
-            f"vamm @ file://{PKG_DIR}/GSSL/extern/vamm",
+            f"emmi @ file://{PKG_DIR}/gssl/extern/emmi",
+            f"vamm @ file://{PKG_DIR}/gssl/extern/vamm",
         ],
+        extras_require={
+            "test": ["pytest"],
+        },
     )

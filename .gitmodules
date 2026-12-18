@@ -1,6 +1,6 @@
-[submodule "GSSL/extern/emmi"]
-	path = GSSL/extern/emmi
-	url = https://github.com/variational-sublinear-clustering/emmi.git
-[submodule "GSSL/extern/vamm"]
-	path = GSSL/extern/vamm
-	url = https://github.com/variational-sublinear-clustering/vamm.git
+[submodule "gssl/extern/emmi"]
+	path = gssl/extern/emmi
+	url = https://github.com/fbmix/emmi
+[submodule "gssl/extern/vamm"]
+	path = gssl/extern/vamm
+	url = https://github.com/fbmix/vamm
